@@ -1,0 +1,8 @@
+skips:
+  - B101  # allow asserts in tests (code avoids asserts anyway)
+exclude_dirs:
+  - tests
+  - .venv
+  - env
+severity: MEDIUM
+confidence: MEDIUM

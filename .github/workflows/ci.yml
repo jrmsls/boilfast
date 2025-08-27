@@ -1,0 +1,39 @@
+name: API CI
+
+on: [push, pull_request]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install deps
+        run: poetry install
+
+      - name: Run tests
+        env:
+          DEBUG: "true"
+          JWT_SECRET: "test-secret"
+          EMAIL_ENABLED: "false"
+          RATE_LIMIT_ENABLED: "false"
+          CACHE_ENABLED: "false"
+        run: poetry run pytest -q
+
+      - name: Start server and export OpenAPI
+        env:
+          DEBUG: "true"
+          JWT_SECRET: "test-secret"
+        run: |
+          nohup poetry run uvicorn boilfast.main:app --host 0.0.0.0 --port 8080 &>/dev/null &
+          sleep 3
+          curl -fsS http://localhost:8080/openapi.json > openapi/openapi.json
+
+      - name: Spectral lint
+        run: npx @stoplight/spectral-cli@6 lint openapi/openapi.json -r openapi/spectral-rules.yaml

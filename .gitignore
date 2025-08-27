@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# Poetry
+poetry.lock
+# (optional: if you want to version the lock file, remove the line above)
+
+# Tests / Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Linters / Type checkers caches
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Builds / distribution
+build/
+dist/
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Node (if present)
+node_modules/
+
+# Secrets & keys
+*.secret
+*.key
+*.pem
+*.crt
+
+.hypothesis/

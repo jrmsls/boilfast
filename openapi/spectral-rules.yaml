@@ -1,0 +1,17 @@
+extends:
+  - "spectral:oas"
+
+rules:
+  info-must-have-contact:
+    description: "Info object should define a contact"
+    given: "$.info"
+    then:
+      field: "contact"
+      function: truthy
+
+  operation-tags:
+    description: "Operations should declare at least one tag"
+    given: "$.paths[*][get,put,post,delete,patch,options,head,trace]"
+    then:
+      field: "tags"
+      function: truthy
